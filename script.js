@@ -3,13 +3,10 @@ const aboutView = document.getElementById('view-about');
 const docView = document.getElementById('view-doc1');
 let tool = 'MARKER', isDrawing = false, startX, startY, activeBox;
 
-// 1. SETUP: Load images immediately
-// We still use JS for this loop because writing 88 img tags in HTML is annoying
 docView.innerHTML = Array.from({length: 88}, (_, i) => 
     `<img src="assets/cia${String(i+1).padStart(2,'0')}.jpg" class="page">`
 ).join('');
 
-// 2. SWITCHING VIEWS (Simpler Logic)
 function switchView(viewName) {
     if (viewName === 'about') {
         aboutView.classList.remove('hidden');
@@ -18,10 +15,9 @@ function switchView(viewName) {
         aboutView.classList.add('hidden');
         docView.classList.remove('hidden');
     }
-    loadNotes(); // Reload notes (shared list)
+    loadNotes(); 
 }
 
-// 3. TOOLS & INTERACTION (Same as before)
 function toggleTool() {
     tool = (tool === 'MARKER') ? 'STAMP' : 'MARKER';
     paper.dataset.tool = tool; 
@@ -29,7 +25,6 @@ function toggleTool() {
     document.getElementById('tool-btn').classList.toggle('active');
 }
 
-// Event Listeners attached directly
 paper.onmousedown = (e) => {
     if (e.target.closest('.notes')) return;
     const rect = paper.getBoundingClientRect();
@@ -63,7 +58,6 @@ paper.onmousemove = (e) => {
 
 paper.onmouseup = () => isDrawing = false;
 
-// 4. NOTES (Simplified to one list)
 function addNote(input) {
     if (!input.value) return;
     const notes = JSON.parse(localStorage.getItem('site_notes') || "[]");
@@ -78,5 +72,4 @@ function loadNotes() {
     document.getElementById('note-list').innerHTML = notes.map(n => `<div class="note-item">${n}</div>`).join('');
 }
 
-// Load notes on start
 loadNotes();
