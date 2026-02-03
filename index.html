@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/css2">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <button onclick="switchView('about')">MANIFESTO</button>
+        <button onclick="switchView('doc1')">FAMILY JEWELS</button>
+    </nav>
+
+    <main id="paper">
+        <div id="view-about">
+            <h3>MANIFESTO // THE SILENT ARCHIVE</h3>
+            <p>We live in an age of redaction. Information is everywhere, yet the truth is often buried under layers of black ink.</p>
+            <p>When governments and corporations finally "release" documents to the public, they are often sanitized and stripped of the details that matter most. 
+            This creates a reality where transparency is just a performance, and silence is a weapon.</p>
+            <p><strong>ABOUT THIS SPACE:</strong><br>This website is a public installation.It simulates the machinery of bureaucracy. 
+            Here, you are not just a passive reader. You are in control, you are the censor. You have the power to rewrite history by deciding what remains visible.</p>
+            <hr class="divider">
+            <p><strong>OPERATIONAL DIRECTIVES:</strong></p>
+            <p>1. <strong>REDACT:</strong> Click and drag<br>2. <strong>AUTHORIZE:</strong> Stamp<br>3. <strong>WITNESS:</strong> Leave notes</p>
+        </div>
+
+        <div id="view-doc1" class="hidden"></div>
+
+        <div class="notes">
+            <b>NOTES:</b><div id="note-list"></div>
+            <input placeholder="Add note..." onkeydown="if(event.key==='Enter') addNote(this)">
+        </div>
+    </main>
+
+    <div id="controls">
+        <div id="mode-display">TOOL: MARKER</div>
+        <button id="tool-btn" onclick="toggleTool()">USE STAMP</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+    <script src="script.js"></script>
+</body>
+</html>

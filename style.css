@@ -1,0 +1,207 @@
+:root {
+    --bg-dark: #1a1a1b;
+    --paper-color: #f4f0e6;
+    --ink-color: #2b2b2b;
+    --accent-red: #d93025;
+    --highlight: #00ff41; 
+    --ui-gray: #333;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(#333 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink-color);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    margin: 0;
+    overflow-x: hidden; 
+    user-select: none;
+}
+
+nav {
+    background: #000;
+    border-bottom: 1px solid #333;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+    
+
+#paper {
+    background: var(--paper-color);
+    width: 90%;
+    max-width: 850px;
+    min-height: 120vh; 
+    margin: 40px auto 80px auto; 
+    padding: 60px 80px;
+    position: relative;
+    
+    box-shadow: 
+        1px 1px 0 rgba(0,0,0,0.1),
+        0 15px 0 -5px #e8e4da,
+        0 15px 1px -4px rgba(0,0,0,0.1),
+        0 30px 0 -10px #dedad0,
+        0 30px 1px -9px rgba(0,0,0,0.1);
+}
+
+#paper[data-tool="MARKER"] { cursor: text; } 
+#paper[data-tool="STAMP"] { cursor: pointer; }
+
+h1, h2, h3 {
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-top: 0;
+}
+
+.meta {
+    border-bottom: 2px solid var(--ink-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+}
+
+img.page {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 2px;
+    filter: contrast(1.1) sepia(0.2); 
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+
+.redaction {
+    position: absolute;
+    background: #0d0d0d;
+    z-index: 10;
+    transform: rotate(-0.2deg); 
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+.stamp {
+    position: absolute;
+    border: 5px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 10px 20px;
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+    opacity: 0.85;
+    mix-blend-mode: multiply; 
+}
+
+#controls {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(0, 0, 0, 0.9);
+    color: var(--highlight);
+    padding: 20px;
+    border: 1px solid var(--ui-gray);
+    border-radius: 4px;
+    z-index: 2000;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    font-size: 0.9rem;
+}
+
+#mode-display {
+    margin-bottom: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+button {
+    background: transparent;
+    color: #888;
+    border: 1px solid #555;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    color: #fff;
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.2);
+}
+
+button.active, nav button:focus {
+    background: var(--highlight);
+    color: #000;
+    border-color: var(--highlight);
+    font-weight: 700;
+    box-shadow: 0 0 15px var(--highlight);
+}
+
+.notes {
+    position: fixed;
+    right: 30px;
+    top: 100px;
+    width: 220px;
+    background: #fff9c4; 
+    padding: 20px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    font-size: 0.85rem;
+    z-index: 90;
+    transform: rotate(1deg);
+}
+
+.notes b {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.notes input {
+    width: 100%;
+    background: rgba(0,0,0,0.05);
+    border: none;
+    border-bottom: 2px solid #ccc;
+    padding: 5px;
+    font-family: 'Courier Prime', monospace;
+    color: #333;
+    outline: none;
+}
+
+.note-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #d1c48f;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    #paper { width: 100%; padding: 20px; margin-top: 0; }
+    .notes { position: static; width: auto; margin: 20px; transform: none; }
+    #controls { left: 0; bottom: 0; width: 100%; border-radius: 0; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.divider {
+    border: 0;
+    border-bottom: 1px dashed #555;
+    margin: 20px 0;
+}
